@@ -1,0 +1,18 @@
+{
+  "id": "org.orbis.connector.wikisource.zh",
+  "name": "中文维基文库（公版与开放文本）",
+  "version": "0.1.0",
+  "apiVersion": "0.1",
+  "entry": "index.js",
+  "mediaType": "novel",
+  "languages": ["zh-CN", "zh-TW"],
+  "author": "Orbis Free Resources",
+  "license": "MIT",
+  "description": "通过 Wikimedia MediaWiki API 搜索中文维基文库作品，浏览章节并阅读公开文本。作品及编辑文本的具体授权以来源页面标注为准；阅读时请遵守 CC BY-SA 等署名与相同方式共享要求。",
+  "features": [],
+  "permissions": {
+    "network": {
+      "origins": ["https://zh.wikisource.org"]
+    }
+  }
+}
