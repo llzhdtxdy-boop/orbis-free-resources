@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "name": "Orbis 音源独立目录",
+  "description": "仅收录音乐库连接器；当前示范源需要自建 Navidrome / OpenSubsonic 服务器。",
+  "plugins": [
+    {
+      "id": "org.orbis.connector.subsonic",
+      "name": "OpenSubsonic / Navidrome（示范）",
+      "mediaType": "audio",
+      "version": "1.0.0",
+      "apiVersion": "0.1",
+      "author": "Orbis Open Connectors",
+      "description": "连接并播放你有权访问的 OpenSubsonic / Navidrome 音乐库；需要自己的兼容服务器和账号。不是公共免费曲库，示范连接器不保证持续可用。",
+      "license": "MIT",
+      "languages": [
+        "zh-CN",
+        "en"
+      ],
+      "permissions": {
+        "network": {
+          "origins": [
+            "https://demo.navidrome.org"
+          ]
+        }
+      },
+      "download": {
+        "url": "https://hi-orbis.github.io/orbis-connector-starter/dist/org.orbis.connector.subsonic.zip",
+        "sha256": "e721753bf6b1782b676e974517ce80f1efd07517d21aff18ff5ee14844e19ef1",
+        "size": 14014
+      },
+      "updatedAt": "2026-12-16T08:59:08.873Z"
+    }
+  ],
+  "updatedAt": "2026-12-28T12:00:00.000Z"
+}
