@@ -53,11 +53,11 @@
       },
       "download": {
         "url": "https://raw.githubusercontent.com/llzhdtxdy-boop/orbis-free-resources/main/music/dist/org.orbis.connector.internetarchive.audio.zip",
-        "sha256": "206145a9e8d4219c10b8df08c12f742cdf923b41708db7c6f5b561abcd7603f4",
-        "size": 6731
+        "sha256": "2c468325ad0f76d4ccc35df367fbdb7ab9439667449b8728466e5fc7799ddc63",
+        "size": 6740
       },
-      "updatedAt": "2026-12-28T12:58:07Z"
+      "updatedAt": "2026-12-28T13:02:19Z"
     }
   ],
-  "updatedAt": "2026-12-28T12:58:07Z"
+  "updatedAt": "2026-12-28T13:02:19Z"
 }
