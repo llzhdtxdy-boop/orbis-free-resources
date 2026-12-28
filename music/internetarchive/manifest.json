@@ -1,0 +1,18 @@
+{
+  "id": "org.orbis.connector.internetarchive.audio",
+  "name": "Internet Archive 公版与开放许可音频",
+  "version": "0.1.0",
+  "apiVersion": "0.1",
+  "entry": "index.js",
+  "mediaType": "audio",
+  "languages": ["en", "zh-CN"],
+  "author": "Orbis Free Resources",
+  "license": "MIT",
+  "description": "检索 Internet Archive 中明确标注为公有领域或指定 Creative Commons 许可的音频；逐条显示来源与许可，不将版权不明的录音加入目录。",
+  "features": ["browse"],
+  "permissions": {
+    "network": {
+      "origins": ["https://archive.org", "https://*.us.archive.org"]
+    }
+  }
+}
