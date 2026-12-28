@@ -35,7 +35,34 @@
         "size": 14534
       },
       "updatedAt": "2026-12-16T08:59:08.873Z"
+    },
+    {
+      "id": "org.orbis.connector.wikisource.zh",
+      "name": "中文维基文库（公版与开放文本）",
+      "mediaType": "novel",
+      "version": "0.1.0",
+      "apiVersion": "0.1",
+      "author": "Orbis Free Resources",
+      "description": "搜索中文维基文库作品、浏览章节并阅读公开文本；作品授权以来源页面标注为准。",
+      "license": "MIT",
+      "languages": [
+        "zh-CN",
+        "zh-TW"
+      ],
+      "permissions": {
+        "network": {
+          "origins": [
+            "https://zh.wikisource.org"
+          ]
+        }
+      },
+      "download": {
+        "url": "https://raw.githubusercontent.com/llzhdtxdy-boop/orbis-free-resources/main/book/dist/org.orbis.connector.wikisource.zh.zip",
+        "sha256": "de1dfdd50470fe0cd992dab34c7ad8d497e6736a87399d1030b2f2354c4ef179",
+        "size": 6599
+      },
+      "updatedAt": "2026-12-28T12:52:23Z"
     }
   ],
-  "updatedAt": "2026-12-28T12:00:00.000Z"
+  "updatedAt": "2026-12-28T12:52:23Z"
 }
