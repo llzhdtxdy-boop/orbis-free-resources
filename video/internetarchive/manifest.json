@@ -1,0 +1,18 @@
+{
+  "id": "org.orbis.connector.internetarchive.video",
+  "name": "Internet Archive 公版与开放许可影片",
+  "version": "0.1.0",
+  "apiVersion": "0.1",
+  "entry": "index.js",
+  "mediaType": "video",
+  "languages": ["en", "zh-CN"],
+  "author": "Orbis Free Resources",
+  "license": "MIT",
+  "description": "检索 Internet Archive 中明确标注为公有领域或指定 Creative Commons 许可的影片；逐条显示来源与许可，播放格式以实际文件为准。",
+  "features": ["browse"],
+  "permissions": {
+    "network": {
+      "origins": ["https://archive.org", "https://*.us.archive.org"]
+    }
+  }
+}
