@@ -29,7 +29,35 @@
         "size": 14014
       },
       "updatedAt": "2026-12-16T08:59:08.873Z"
+    },
+    {
+      "id": "org.orbis.connector.internetarchive.audio",
+      "name": "Internet Archive 公版与开放许可音频",
+      "mediaType": "audio",
+      "version": "0.1.0",
+      "apiVersion": "0.1",
+      "author": "Orbis Free Resources",
+      "description": "仅收录条目明确标注为 Public Domain Mark、CC0、CC BY 或 CC BY-SA 的音频；播放前再次核验许可。",
+      "license": "MIT",
+      "languages": [
+        "en",
+        "zh-CN"
+      ],
+      "permissions": {
+        "network": {
+          "origins": [
+            "https://archive.org",
+            "https://*.archive.org"
+          ]
+        }
+      },
+      "download": {
+        "url": "https://raw.githubusercontent.com/llzhdtxdy-boop/orbis-free-resources/main/music/dist/org.orbis.connector.internetarchive.audio.zip",
+        "sha256": "206145a9e8d4219c10b8df08c12f742cdf923b41708db7c6f5b561abcd7603f4",
+        "size": 6731
+      },
+      "updatedAt": "2026-12-28T12:58:07Z"
     }
   ],
-  "updatedAt": "2026-12-28T12:00:00.000Z"
+  "updatedAt": "2026-12-28T12:58:07Z"
 }

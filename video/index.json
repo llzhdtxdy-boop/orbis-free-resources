@@ -2,6 +2,35 @@
   "schemaVersion": 1,
   "name": "Orbis 影视源独立目录",
   "description": "目前暂无经过验证、可稳定使用的影视连接器；此目录暂为空。",
-  "plugins": [],
-  "updatedAt": "2026-12-28T12:00:00.000Z"
+  "plugins": [
+    {
+      "id": "org.orbis.connector.internetarchive.video",
+      "name": "Internet Archive 公版与开放许可影片",
+      "mediaType": "video",
+      "version": "0.1.0",
+      "apiVersion": "0.1",
+      "author": "Orbis Free Resources",
+      "description": "仅收录条目明确标注为 Public Domain Mark、CC0、CC BY 或 CC BY-SA 的影片；播放前再次核验许可。",
+      "license": "MIT",
+      "languages": [
+        "en",
+        "zh-CN"
+      ],
+      "permissions": {
+        "network": {
+          "origins": [
+            "https://archive.org",
+            "https://*.archive.org"
+          ]
+        }
+      },
+      "download": {
+        "url": "https://raw.githubusercontent.com/llzhdtxdy-boop/orbis-free-resources/main/video/dist/org.orbis.connector.internetarchive.video.zip",
+        "sha256": "6650fbf09d7906cc78a60680eddfb3c547d972af295dafc0e5c33c5513c98d1d",
+        "size": 7095
+      },
+      "updatedAt": "2026-12-28T12:58:07Z"
+    }
+  ],
+  "updatedAt": "2026-12-28T12:58:07Z"
 }
