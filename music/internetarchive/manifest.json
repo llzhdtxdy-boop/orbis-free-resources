@@ -12,7 +12,7 @@
   "features": ["browse"],
   "permissions": {
     "network": {
-      "origins": ["https://archive.org", "https://*.us.archive.org"]
+      "origins": ["https://archive.org", "https://*.archive.org"]
     }
   }
 }
