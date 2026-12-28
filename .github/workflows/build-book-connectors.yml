@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Checkout resources
         uses: actions/checkout@v4
+      - name: Refresh main before build
+        run: git pull --rebase origin main
       - name: Checkout official Orbis SDK
         uses: actions/checkout@v4
         with:
@@ -37,8 +39,6 @@ jobs:
           npm run smoke -- plugins/zh-wikisource --query="论语"
           mkdir -p "$GITHUB_WORKSPACE/book/dist"
           npm run pack -- plugins/zh-wikisource "$GITHUB_WORKSPACE/book/dist/org.orbis.connector.wikisource.zh.zip"
-      - name: Refresh main before catalog update
-        run: git pull --rebase origin main
       - name: Update book directory with verified package hash
         run: |
           python3 - <<'PY'
