@@ -49,8 +49,8 @@
 ## 当前状态（2026-12-28）
 
 - 书源：Project Gutenberg 示范连接器保留；中文维基文库连接器已通过官方 SDK check、真实搜索/详情/章节/正文 smoke（《论语》正文提取 23 段），ZIP 已打包并写入独立书源目录。
-- 影视源：Internet Archive 开放许可影片连接器正在测试；只允许明确的 Public Domain Mark、CC0、CC BY、CC BY-SA 许可条目。
-- 音源：已有 Navidrome / OpenSubsonic 示范连接器（需要自有服务器）；Internet Archive 开放许可音频连接器正在 SDK 与真实接口测试，未通过前不发布。
+- 影视源：Internet Archive 开放许可影片连接器已通过官方 SDK check 与真实搜索、详情、目录、播放解析 smoke（4/4），ZIP 与 SHA-256 已写入 video/index.json；完整流下载和手机端验收仍待做。
+- 音源：Navidrome / OpenSubsonic 示范连接器保留（需要自有服务器）；Internet Archive 开放许可音频连接器已通过官方 SDK check 与真实搜索、详情、曲目、播放解析 smoke（4/4），ZIP 与 SHA-256 已写入 music/index.json；完整流下载和手机端验收仍待做。
 
 ## 参考
 
