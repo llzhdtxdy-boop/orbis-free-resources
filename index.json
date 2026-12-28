@@ -1,43 +1,7 @@
 {
   "schemaVersion": 1,
-  "name": "Orbis 免费资源目录",
-  "description": "精选免费书籍、有声书与个人音乐库连接器。影视资源暂不收录未经验证的源。",
-  "connectors": [
-    {
-      "id": "org.orbis.connector.gutendex",
-      "name": "Project Gutenberg 公版图书",
-      "description": "检索并阅读 Project Gutenberg 的公版电子书。",
-      "version": "1.0.0",
-      "url": "https://hi-orbis.github.io/orbis-connector-starter/dist/org.orbis.connector.gutendex.zip",
-      "sha256": "9d19f4b6debbe4b7eb168070d2cb340190836232d58b11a355575835239e7aea",
-      "size": 14534,
-      "permissions": {
-        "domains": ["https://gutendex.com", "https://www.gutenberg.org", "https://*.gutenberg.org"]
-      }
-    },
-    {
-      "id": "org.orbis.connector.archive-audio",
-      "name": "Internet Archive 公版音频",
-      "description": "检索 Internet Archive 中的有声书及明确标注为公版的音频内容。",
-      "version": "1.0.0",
-      "url": "https://hi-orbis.github.io/orbis-connector-starter/dist/org.orbis.connector.archive-audio.zip",
-      "sha256": "ab4150b9da9441a00dc750a7b4adaee19ac79ac92c5a40f5a280d8aa31b9e52e",
-      "size": 11058,
-      "permissions": {
-        "domains": ["https://archive.org", "https://*.archive.org"]
-      }
-    },
-    {
-      "id": "org.orbis.connector.subsonic",
-      "name": "OpenSubsonic / Navidrome 个人音乐库",
-      "description": "连接你自己的 Navidrome 或兼容 OpenSubsonic 的音乐服务器，需要服务器地址和账号。",
-      "version": "1.0.0",
-      "url": "https://hi-orbis.github.io/orbis-connector-starter/dist/org.orbis.connector.subsonic.zip",
-      "sha256": "e721753bf6b1782b676e974517ce80f1efd07517d21aff18ff5ee14844e19ef1",
-      "size": 14014,
-      "permissions": {
-        "domains": ["https://demo.navidrome.org"]
-      }
-    }
-  ]
+  "name": "Orbis 分类订阅入口",
+  "description": "请按类别分别订阅：book/index.json（书源）、video/index.json（影视源）、music/index.json（音源）。本目录不再合并三类插件。",
+  "plugins": [],
+  "updatedAt": "2026-12-28T12:00:00.000Z"
 }
