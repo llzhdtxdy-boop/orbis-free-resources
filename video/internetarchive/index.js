@@ -77,6 +77,7 @@ export default function createPlugin(host) {
       authors: clean(row.creator) ? [clean(row.creator)] : [], sourceName: 'Internet Archive'};
   }
   return {
+    async latest({page: p}) { return this.search({query: '', page: p}); },
     async search({query, page: p}) {
       const term = clean(query).slice(0, 100).replace(/[\\"]/g, ' ');
       const base = 'mediatype:movies AND (licenseurl:"http://creativecommons.org/publicdomain/mark/1.0/" OR licenseurl:"https://creativecommons.org/publicdomain/mark/1.0/" OR licenseurl:"http://creativecommons.org/publicdomain/zero/1.0/" OR licenseurl:"https://creativecommons.org/publicdomain/zero/1.0/" OR licenseurl:"http://creativecommons.org/licenses/by/4.0/" OR licenseurl:"https://creativecommons.org/licenses/by/4.0/" OR licenseurl:"http://creativecommons.org/licenses/by-sa/4.0/" OR licenseurl:"https://creativecommons.org/licenses/by-sa/4.0/")';
