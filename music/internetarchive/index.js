@@ -12,7 +12,7 @@ export default function createPlugin(host) {
   const clean = v => typeof v === 'string' ? v.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() : '';
   const esc = v => encodeURIComponent(v);
   function ident(v) {
-    if (typeof v !== 'string' || !/^(?!\\.{1,2}$)[A-Za-z0-9_.-]{1,120}$/.test(v)) throw host.error('BAD_INPUT', '音频编号无效：' + String(v).slice(0, 80));
+    if (typeof v !== 'string' || !/^(?!\.{1,2}$)[A-Za-z0-9_.-]{1,120}$/.test(v)) throw host.error('BAD_INPUT', '音频编号无效：' + String(v).slice(0, 80));
     return v;
   }
   function page(v) {
