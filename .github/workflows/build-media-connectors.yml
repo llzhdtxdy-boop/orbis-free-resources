@@ -52,7 +52,7 @@ jobs:
               "author": "Orbis Free Resources",
               "description": "仅收录条目明确标注为 Public Domain Mark、CC0、CC BY 或 CC BY-SA 的影片；播放前再次核验许可。",
               "license": "MIT", "languages": ["en", "zh-CN"],
-              "permissions": {"network": {"origins": ["https://archive.org", "https://*.us.archive.org"]}}
+              "permissions": {"network": {"origins": ["https://archive.org", "https://*.archive.org"]}}
             }),
             ("music/index.json", "music/dist/org.orbis.connector.internetarchive.audio.zip", {
               "id": "org.orbis.connector.internetarchive.audio",
@@ -61,7 +61,7 @@ jobs:
               "author": "Orbis Free Resources",
               "description": "仅收录条目明确标注为 Public Domain Mark、CC0、CC BY 或 CC BY-SA 的音频；播放前再次核验许可。",
               "license": "MIT", "languages": ["en", "zh-CN"],
-              "permissions": {"network": {"origins": ["https://archive.org", "https://*.us.archive.org"]}}
+              "permissions": {"network": {"origins": ["https://archive.org", "https://*.archive.org"]}}
             })
           ]
           for index_path, zip_path, plugin in specs:
