@@ -1,28 +1,31 @@
-# Orbis 免费资源目录
+# Orbis 免费资源（分类独立订阅）
 
-本仓库提供 Orbis 可订阅的连接器目录，优先收录有公开说明、可核验来源的免费资源。
+本仓库按 Orbis 的书源、影视源、音源分开维护。**不要订阅根目录的 `index.json` 来安装资源**，请分别订阅下面对应的目录。
 
-## 在 Orbis 中订阅
+## 三个独立订阅地址
 
-1. 打开 Orbis，进入「我的」→「来源管理」→「订阅源目录」。
-2. 点击右上角「仓库」。
-3. 输入下面的目录地址并订阅：
-   `https://raw.githubusercontent.com/llzhdtxdy-boop/orbis-free-resources/main/index.json`
-4. 在目录中选择需要的连接器，查看权限后再安装。
+- **书源**：`https://raw.githubusercontent.com/llzhdtxdy-boop/orbis-free-resources/main/book/index.json`
+- **影视源**：`https://raw.githubusercontent.com/llzhdtxdy-boop/orbis-free-resources/main/video/index.json`
+- **音源**：`https://raw.githubusercontent.com/llzhdtxdy-boop/orbis-free-resources/main/music/index.json`
 
-## 当前收录
+## 当前收录情况
 
-- **Project Gutenberg 公版图书**：检索 Project Gutenberg 公版电子书。
-- **Internet Archive 公版音频**：用于检索有声书及明确标注为公版的音频。请留意每个条目的授权标记和所在地法律。
-- **OpenSubsonic / Navidrome 个人音乐库**：连接自己的 Navidrome 或兼容服务器，需要服务器地址及账号；不是免账号的公共曲库。
+### 书源
+- Project Gutenberg 公版经典（示范连接器）。以来源标注及你所在地版权法律为准。
 
-上述连接器包由 Orbis 官方示例项目托管，本仓库只提供订阅目录索引，不复制或重新托管插件代码。示例连接器的持续可用性由上游维护情况决定。
+### 影视源
+- 暂无经过验证、可稳定使用的影视连接器。请继续保留你此前已经成功导入的影视源；这里不会用未经验证的地址凑数。
 
-## 影视资源说明
+### 音源
+- OpenSubsonic / Navidrome 示范连接器。需要你有权访问的兼容音乐服务器及账号；它不是免账号的公共免费曲库。
 
-目前没有加入未经验证的影视源。请保留你已经成功导入的影视源；不以无法验证的地址冒充稳定资源。
+## 在 Orbis 中导入
 
-## 上游项目
+进入 Orbis 的「我的」→「来源管理」→「订阅源目录」→「仓库」，每次只粘贴一个类别对应的地址，分别订阅、分别管理。安装前请检查连接器请求的网络域名权限。
 
-- https://github.com/Hi-Orbis/orbis-connector-starter
-- https://hi-orbis.github.io/orbis-connector-starter/index.json
+## 上游
+
+示范连接器包由 Orbis 官方示例项目托管，本仓库只维护分类目录索引，不复制或重新托管插件包：
+https://github.com/Hi-Orbis/orbis-connector-starter
+
+示范连接器不保证长期更新或持续可用。资源版权及可访问性以实际来源和所在地法律为准。
