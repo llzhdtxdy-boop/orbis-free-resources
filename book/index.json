@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "name": "Orbis 书源独立目录",
+  "description": "仅收录书籍阅读连接器。",
+  "plugins": [
+    {
+      "id": "org.orbis.connector.gutendex",
+      "name": "Project Gutenberg 公版经典（示范）",
+      "mediaType": "novel",
+      "version": "1.1.0",
+      "apiVersion": "0.1",
+      "author": "Orbis Open Connectors",
+      "description": "通过 Gutendex 查找 Project Gutenberg 电子书。仅限符合您所在地区版权规定的内容；示范连接器，不保证持续可用。",
+      "license": "MIT",
+      "languages": [
+        "en",
+        "zh",
+        "fr",
+        "de",
+        "ja",
+        "es"
+      ],
+      "permissions": {
+        "network": {
+          "origins": [
+            "https://gutendex.com",
+            "https://www.gutenberg.org",
+            "https://*.gutenberg.org"
+          ]
+        }
+      },
+      "download": {
+        "url": "https://hi-orbis.github.io/orbis-connector-starter/dist/org.orbis.connector.gutendex.zip",
+        "sha256": "9d19f4b6debbe4b7eb168070d2cb340190836232d58b11a355575835239e7aea",
+        "size": 14534
+      },
+      "updatedAt": "2026-12-16T08:59:08.873Z"
+    }
+  ],
+  "updatedAt": "2026-12-28T12:00:00.000Z"
+}
