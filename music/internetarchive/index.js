@@ -59,7 +59,7 @@ export default function createPlugin(host) {
   }
   return {
     async latest({page: p}) {
-      return this.search({query:'',page:p});
+      return this.search({query:'Beethoven',page:p});
     },
     async search({query, page: p}) {
       const term = clean(query).slice(0,100).replace(/[\\"]/g,' ');
