@@ -6,6 +6,9 @@ on:
       - "book/zh-wikisource/**"
       - ".github/workflows/build-book-connectors.yml"
   workflow_dispatch:
+concurrency:
+  group: orbis-resource-builds
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -34,6 +37,8 @@ jobs:
           npm run smoke -- plugins/zh-wikisource --query="论语"
           mkdir -p "$GITHUB_WORKSPACE/book/dist"
           npm run pack -- plugins/zh-wikisource "$GITHUB_WORKSPACE/book/dist/org.orbis.connector.wikisource.zh.zip"
+      - name: Refresh main before catalog update
+        run: git pull --rebase origin main
       - name: Update book directory with verified package hash
         run: |
           python3 - <<'PY'
