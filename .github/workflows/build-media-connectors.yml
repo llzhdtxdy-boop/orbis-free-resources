@@ -18,6 +18,8 @@ jobs:
     steps:
       - name: Checkout resources
         uses: actions/checkout@v4
+      - name: Refresh main before build
+        run: git pull --rebase origin main
       - name: Checkout official Orbis SDK
         uses: actions/checkout@v4
         with:
@@ -41,8 +43,6 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/video/dist" "$GITHUB_WORKSPACE/music/dist"
           npm run pack -- plugins/internetarchive-video "$GITHUB_WORKSPACE/video/dist/org.orbis.connector.internetarchive.video.zip"
           npm run pack -- plugins/internetarchive-audio "$GITHUB_WORKSPACE/music/dist/org.orbis.connector.internetarchive.audio.zip"
-      - name: Refresh main before catalog update
-        run: git pull --rebase origin main
       - name: Update independent catalogs with verified package hashes
         run: |
           python3 - <<'PY'
