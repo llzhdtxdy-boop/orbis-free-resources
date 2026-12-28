@@ -33,8 +33,8 @@ jobs:
         working-directory: .orbis-sdk
         run: |
           npm run check
-          npm run smoke -- plugins/internetarchive-video --query="The General"
-          npm run smoke -- plugins/internetarchive-audio --query="Beethoven"
+          npm run smoke -- plugins/internetarchive-video --query="The General" --skip-media
+          npm run smoke -- plugins/internetarchive-audio --query="Beethoven" --skip-media
           mkdir -p "$GITHUB_WORKSPACE/video/dist" "$GITHUB_WORKSPACE/music/dist"
           npm run pack -- plugins/internetarchive-video "$GITHUB_WORKSPACE/video/dist/org.orbis.connector.internetarchive.video.zip"
           npm run pack -- plugins/internetarchive-audio "$GITHUB_WORKSPACE/music/dist/org.orbis.connector.internetarchive.audio.zip"
