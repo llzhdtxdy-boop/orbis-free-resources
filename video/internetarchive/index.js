@@ -18,7 +18,7 @@ export default function createPlugin(host) {
   const clean = v => typeof v === 'string' ? v.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() : '';
   const esc = v => encodeURIComponent(v);
   function ident(v) {
-    if (typeof v !== 'string' || !/^[A-Za-z0-9_-]{1,80}$/.test(v)) throw host.error('BAD_INPUT', '影片编号无效');
+    if (typeof v !== 'string' || !/^[A-Za-z0-9_-]{1,80}$/.test(v)) throw host.error('BAD_INPUT', '影片编号无效：' + String(v).slice(0, 80));
     return v;
   }
   function page(v) {
