@@ -1,0 +1,77 @@
+name: Build Chinese book connector
+on:
+  push:
+    branches: [main]
+    paths:
+      - "book/zh-wikisource/**"
+      - ".github/workflows/build-book-connectors.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout resources
+        uses: actions/checkout@v4
+      - name: Checkout official Orbis SDK
+        uses: actions/checkout@v4
+        with:
+          repository: Hi-Orbis/orbis-connector-starter
+          path: .orbis-sdk
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Prepare connector
+        run: |
+          mkdir -p .orbis-sdk/plugins/zh-wikisource
+          cp book/zh-wikisource/manifest.json book/zh-wikisource/index.js .orbis-sdk/plugins/zh-wikisource/
+      - name: Validate SDK and package connector
+        working-directory: .orbis-sdk
+        run: |
+          npm run check
+          npm run smoke -- plugins/zh-wikisource --query="论语"
+          mkdir -p "$GITHUB_WORKSPACE/book/dist"
+          npm run pack -- plugins/zh-wikisource "$GITHUB_WORKSPACE/book/dist/org.orbis.connector.wikisource.zh.zip"
+      - name: Update book directory with verified package hash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, datetime
+          root = pathlib.Path(".")
+          archive = root / "book/dist/org.orbis.connector.wikisource.zh.zip"
+          data = json.loads((root / "book/index.json").read_text(encoding="utf-8"))
+          payload = archive.read_bytes()
+          plugin = {
+            "id": "org.orbis.connector.wikisource.zh",
+            "name": "中文维基文库（公版与开放文本）",
+            "mediaType": "novel",
+            "version": "0.1.0",
+            "apiVersion": "0.1",
+            "author": "Orbis Free Resources",
+            "description": "搜索中文维基文库作品、浏览章节并阅读公开文本；作品授权以来源页面标注为准。",
+            "license": "MIT",
+            "languages": ["zh-CN", "zh-TW"],
+            "permissions": {"network": {"origins": ["https://zh.wikisource.org"]}},
+            "download": {
+              "url": "https://raw.githubusercontent.com/llzhdtxdy-boop/orbis-free-resources/main/book/dist/org.orbis.connector.wikisource.zh.zip",
+              "sha256": hashlib.sha256(payload).hexdigest(),
+              "size": len(payload)
+            },
+            "updatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+          }
+          plugins = data.setdefault("plugins", [])
+          plugins[:] = [p for p in plugins if p.get("id") != plugin["id"]]
+          plugins.append(plugin)
+          data["updatedAt"] = plugin["updatedAt"]
+          (root / "book/index.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+      - name: Commit packaged connector
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add book/index.json book/dist/org.orbis.connector.wikisource.zh.zip
+          if ! git diff --cached --quiet; then
+            git commit -m "Build Chinese Wikisource book connector"
+            git push
+          fi
