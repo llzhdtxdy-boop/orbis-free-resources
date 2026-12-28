@@ -78,5 +78,6 @@ jobs:
           git add book/index.json book/dist/org.orbis.connector.wikisource.zh.zip
           if ! git diff --cached --quiet; then
             git commit -m "Build Chinese Wikisource book connector"
+            git pull --rebase origin main
             git push
           fi
