@@ -48,9 +48,9 @@
 
 ## 当前状态（2026-12-28）
 
-- 书源：已有 Project Gutenberg 官方示范连接器；下一步增加中文书籍/开放馆藏候选并验证。
-- 影视源：分类目录已建立，但尚无已验证插件；下一步先做公版电影目录与播放能力验证。
-- 音源：已有 Internet Archive 公版音频及 Navidrome 示范连接器；下一步核验实际可用性并寻找开放音乐来源。
+- 书源：Project Gutenberg 示范连接器保留；中文维基文库连接器已通过官方 SDK check、真实搜索/详情/章节/正文 smoke（《论语》正文提取 23 段），ZIP 已打包并写入独立书源目录。
+- 影视源：Internet Archive 开放许可影片连接器正在测试；只允许明确的 Public Domain Mark、CC0、CC BY、CC BY-SA 许可条目。
+- 音源：已有 Navidrome / OpenSubsonic 示范连接器（需要自有服务器）；Internet Archive 开放许可音频连接器正在 SDK 与真实接口测试，未通过前不发布。
 
 ## 参考
 
