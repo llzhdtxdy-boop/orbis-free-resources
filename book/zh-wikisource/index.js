@@ -101,17 +101,24 @@ export default function createPlugin(host) {
       const data = await request({action: 'parse', pageid: id, section, prop: 'text'});
       const html = typeof data.parse?.text === 'string' ? data.parse.text : '';
       if (!html) throw host.error('NOT_FOUND', '这一章节暂无可读取正文');
-      const blocks = await host.html.blocks(html, 'body', {
+      // MediaWiki parse.text is an HTML fragment, not a full document with <body>.
+      // Prefer its content wrapper; fall back to the first parsed element for older skins.
+      let blocks = await host.html.blocks(html, '.mw-parser-output', {
+        baseUrl: 'https://zh.wikisource.org',
         removeSelectors: ['.mw-editsection', '.reference', '.reflist', '.navbox', 'style', 'script'],
       });
-      const paragraphs = blocks
-        .filter(block => ['paragraph', 'heading', 'blockquote'].includes(block.type))
-        .map(block => clean(block.text))
-        .filter(Boolean)
+      if (!blocks.length) {
+        blocks = await host.html.blocks(html, '*', {
+          baseUrl: 'https://zh.wikisource.org',
+          removeSelectors: ['.mw-editsection', '.reference', '.reflist', '.navbox', 'style', 'script'],
+        });
+      }
+      const contentBlocks = blocks
+        .filter(block => block.type === 'paragraph' && clean(block.text))
         .slice(0, 2000)
-        .map(text => ({type: 'paragraph', text}));
-      if (!paragraphs.length) throw host.error('PARSE_ERROR', '正文解析为空，暂时无法阅读');
-      return {kind: 'novel', blocks: paragraphs};
+        .map(block => ({type: 'paragraph', text: clean(block.text)}));
+      if (!contentBlocks.length) throw host.error('PARSE_ERROR', '正文解析为空，暂时无法阅读');
+      return {kind: 'novel', blocks: contentBlocks};
     },
   };
 }
