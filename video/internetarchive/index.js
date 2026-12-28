@@ -85,7 +85,7 @@ export default function createPlugin(host) {
       const data = await json(queryUrl(q, page(p)));
       const docs = data.response?.docs || [];
       const items = [];
-      for (const row of docs.slice(0, 20)) {
+      for (const row of docs.slice(0, 8)) {
         try {
           const meta = await metadata(String(row.identifier || ''));
           items.push({...toItem(row), title: meta.title, authors: meta.creator ? [meta.creator] : []});
