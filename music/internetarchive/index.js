@@ -68,7 +68,7 @@ export default function createPlugin(host) {
       const data = await json(queryUrl(q,page(p)));
       const docs = data.response?.docs || [];
       const items = [];
-      for (const row of docs.slice(0,20)) {
+      for (const row of docs.slice(0,8)) {
         try { items.push(item(await metadata(String(row.identifier || '')))); }
         catch (e) { if (e?.code !== 'ACCESS_DENIED' && e?.code !== 'NOT_FOUND') throw e; }
       }
