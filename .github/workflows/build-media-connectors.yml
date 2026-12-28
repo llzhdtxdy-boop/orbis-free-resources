@@ -93,5 +93,6 @@ jobs:
           git add video/index.json music/index.json video/dist music/dist
           if ! git diff --cached --quiet; then
             git commit -m "Build licensed Internet Archive media connectors"
+            git pull --rebase origin main
             git push
           fi
