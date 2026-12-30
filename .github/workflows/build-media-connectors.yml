@@ -1,10 +1,12 @@
-name: Build Internet Archive media connectors
+name: Build independent audio and video connectors
 on:
   push:
     branches: [main]
     paths:
       - "video/internetarchive/**"
       - "music/internetarchive/**"
+      - "video/commons/**"
+      - "music/commons/**"
       - ".github/workflows/build-media-connectors.yml"
   workflow_dispatch:
 concurrency:
@@ -16,83 +18,80 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout resources
-        uses: actions/checkout@v4
-      - name: Refresh main before build
+      - uses: actions/checkout@v4
+      - name: Refresh main
         run: git pull --rebase origin main
-      - name: Checkout official Orbis SDK
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           repository: Hi-Orbis/orbis-connector-starter
           path: .orbis-sdk
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: "20"
       - name: Prepare connectors
         run: |
-          mkdir -p .orbis-sdk/plugins/internetarchive-video .orbis-sdk/plugins/internetarchive-audio
+          mkdir -p .orbis-sdk/plugins/internetarchive-video .orbis-sdk/plugins/internetarchive-audio .orbis-sdk/plugins/commons-video .orbis-sdk/plugins/commons-audio
           cp video/internetarchive/manifest.json video/internetarchive/index.js .orbis-sdk/plugins/internetarchive-video/
           cp music/internetarchive/manifest.json music/internetarchive/index.js .orbis-sdk/plugins/internetarchive-audio/
-      - name: Validate SDK and package connectors
+          cp video/commons/manifest.json video/commons/index.js .orbis-sdk/plugins/commons-video/
+          cp music/commons/manifest.json music/commons/index.js .orbis-sdk/plugins/commons-audio/
+      - name: Validate and smoke test
         working-directory: .orbis-sdk
         run: |
           npm run check
           npm run smoke -- plugins/internetarchive-video --query="The General" --skip-media
           npm run smoke -- plugins/internetarchive-audio --query="Beethoven" --skip-media
+          npm run smoke -- plugins/commons-video --query="animation"
+          npm run smoke -- plugins/commons-audio --query="Mozart"
+      - name: Package connectors
+        working-directory: .orbis-sdk
+        run: |
           mkdir -p "$GITHUB_WORKSPACE/video/dist" "$GITHUB_WORKSPACE/music/dist"
           npm run pack -- plugins/internetarchive-video "$GITHUB_WORKSPACE/video/dist/org.orbis.connector.internetarchive.video.zip"
+          npm run pack -- plugins/commons-video "$GITHUB_WORKSPACE/video/dist/org.orbis.connector.commons.video.zip"
           npm run pack -- plugins/internetarchive-audio "$GITHUB_WORKSPACE/music/dist/org.orbis.connector.internetarchive.audio.zip"
-      - name: Update independent catalogs with verified package hashes
+          npm run pack -- plugins/commons-audio "$GITHUB_WORKSPACE/music/dist/org.orbis.connector.commons.audio.zip"
+      - name: Update independent catalogs and hashes
         run: |
           python3 - <<'PY'
-          import hashlib, json, pathlib, datetime
-          root = pathlib.Path(".")
-          now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-          specs = [
-            ("video/index.json", "video/dist/org.orbis.connector.internetarchive.video.zip", {
-              "id": "org.orbis.connector.internetarchive.video",
-              "name": "Internet Archive 公版与开放许可影片",
-              "mediaType": "video", "version": "0.1.0", "apiVersion": "0.1",
-              "author": "Orbis Free Resources",
-              "description": "仅收录条目明确标注为 Public Domain Mark、CC0、CC BY 或 CC BY-SA 的影片；播放前再次核验许可。",
-              "license": "MIT", "languages": ["en", "zh-CN"],
-              "permissions": {"network": {"origins": ["https://archive.org", "https://*.archive.org"]}}
-            }),
-            ("music/index.json", "music/dist/org.orbis.connector.internetarchive.audio.zip", {
-              "id": "org.orbis.connector.internetarchive.audio",
-              "name": "Internet Archive 公版与开放许可音频",
-              "mediaType": "audio", "version": "0.1.0", "apiVersion": "0.1",
-              "author": "Orbis Free Resources",
-              "description": "仅收录条目明确标注为 Public Domain Mark、CC0、CC BY 或 CC BY-SA 的音频；播放前再次核验许可。",
-              "license": "MIT", "languages": ["en", "zh-CN"],
-              "permissions": {"network": {"origins": ["https://archive.org", "https://*.archive.org"]}}
-            })
+          import hashlib,json,pathlib,datetime
+          root=pathlib.Path(".")
+          now=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
+          specs=[
+            ("video/index.json",[
+              ("video/dist/org.orbis.connector.internetarchive.video.zip","org.orbis.connector.internetarchive.video","Internet Archive 公版与开放许可影片",["https://archive.org","https://*.archive.org"],["en","zh-CN"],"仅收录明确标注 Public Domain Mark、CC0、CC BY 或 CC BY-SA 的影片。"),
+              ("video/dist/org.orbis.connector.commons.video.zip","org.orbis.connector.commons.video","Wikimedia Commons 开放许可影片",["https://commons.wikimedia.org","https://upload.wikimedia.org"],["en","zh-CN"],"检索并逐条核验 CC0、CC BY、CC BY-SA 或公有领域标记的视频文件。")
+            ]),
+            ("music/index.json",[
+              ("music/dist/org.orbis.connector.internetarchive.audio.zip","org.orbis.connector.internetarchive.audio","Internet Archive 公版与开放许可音频",["https://archive.org","https://*.archive.org"],["en","zh-CN"],"仅收录明确标注 Public Domain Mark、CC0、CC BY 或 CC BY-SA 的音频。"),
+              ("music/dist/org.orbis.connector.commons.audio.zip","org.orbis.connector.commons.audio","Wikimedia Commons 开放许可音乐与音频",["https://commons.wikimedia.org","https://upload.wikimedia.org"],["en","zh-CN"],"检索并逐条核验 CC0、CC BY、CC BY-SA 或公有领域标记的音频文件。")
+            ])
           ]
-          for index_path, zip_path, plugin in specs:
-            archive = root / zip_path
-            payload = archive.read_bytes()
-            plugin["download"] = {
-              "url": "https://raw.githubusercontent.com/llzhdtxdy-boop/orbis-free-resources/main/" + zip_path,
-              "sha256": hashlib.sha256(payload).hexdigest(),
-              "size": len(payload)
-            }
-            plugin["updatedAt"] = now
-            index = root / index_path
-            data = json.loads(index.read_text(encoding="utf-8"))
-            plugins = data.setdefault("plugins", [])
-            plugins[:] = [p for p in plugins if p.get("id") != plugin["id"]]
-            plugins.append(plugin)
-            data["updatedAt"] = now
-            index.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          for index_path,entries in specs:
+            plugins=[]
+            for zip_path,pid,name,origins,languages,description in entries:
+              payload=(root/zip_path).read_bytes()
+              plugins.append({
+                "id":pid,"name":name,"mediaType":"video" if index_path.startswith("video") else "audio",
+                "version":"0.1.0","apiVersion":"0.1","author":"Orbis Free Resources",
+                "description":description,"license":"MIT","languages":languages,
+                "permissions":{"network":{"origins":origins}},
+                "download":{"url":"https://raw.githubusercontent.com/llzhdtxdy-boop/orbis-free-resources/main/"+zip_path,"sha256":hashlib.sha256(payload).hexdigest(),"size":len(payload)},
+                "updatedAt":now
+              })
+            data=json.loads((root/index_path).read_text(encoding="utf-8"))
+            data["plugins"]=plugins
+            data["description"]="仅收录独立、明确标注开放许可的媒体连接器；不包含需要自建服务器的内置示范软件。"
+            data["updatedAt"]=now
+            (root/index_path).write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           PY
-      - name: Commit packaged connectors
+      - name: Commit packages and catalogs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add video/index.json music/index.json video/dist music/dist
           if ! git diff --cached --quiet; then
-            git commit -m "Build licensed Internet Archive media connectors"
+            git commit -m "Build independent Commons and Internet Archive media connectors"
             git pull --rebase origin main
             git push
           fi
