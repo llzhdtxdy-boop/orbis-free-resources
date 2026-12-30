@@ -1,0 +1,26 @@
+{
+  "id": "org.orbis.connector.commons.video",
+  "name": "Wikimedia Commons 开放许可影片",
+  "version": "0.1.0",
+  "apiVersion": "0.1",
+  "entry": "index.js",
+  "mediaType": "video",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "author": "Orbis Free Resources",
+  "license": "MIT",
+  "description": "检索 Wikimedia Commons 中明确标注 CC0、CC BY、CC BY-SA 或公有领域标记的视频；逐条核验许可与播放格式。",
+  "features": [
+    "browse"
+  ],
+  "permissions": {
+    "network": {
+      "origins": [
+        "https://commons.wikimedia.org",
+        "https://upload.wikimedia.org"
+      ]
+    }
+  }
+}
