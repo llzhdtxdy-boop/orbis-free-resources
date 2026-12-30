@@ -1,0 +1,27 @@
+{
+  "id": "org.orbis.connector.internetarchive.ebooks",
+  "name": "Internet Archive 开放许可电子书",
+  "version": "0.1.0",
+  "apiVersion": "0.1",
+  "entry": "index.js",
+  "mediaType": "novel",
+  "languages": [
+    "zh-CN",
+    "zh-TW",
+    "en"
+  ],
+  "author": "Orbis Free Resources",
+  "license": "MIT",
+  "description": "搜索 Internet Archive 中明确标注为公有领域或 CC BY/CC BY-SA 的电子书，只列出可直接阅读的 EPUB/TXT 文件；不收录仅有扫描 PDF 的条目。",
+  "features": [
+    "browse"
+  ],
+  "permissions": {
+    "network": {
+      "origins": [
+        "https://archive.org",
+        "https://*.archive.org"
+      ]
+    }
+  }
+}
